@@ -142,7 +142,7 @@
 const SUPABASE_URL      = 'https://zzptxvdnxilvirfdkdnx.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp6cHR4dmRueGlsdmlyZmRrZG54Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ5MDcxNjIsImV4cCI6MjA5MDQ4MzE2Mn0.2JJ_Kp_ttvbNL70h_869uFfSYKJcuOsozZmo1oTBNLU';
 const ADMIN_PASSWORD    = 'ga-admin-2025';   // ← change this!
-
+const drADMIN_PASSWORD    = 'Dr.Ayman'; 
 // ═══════════════════════════════════════════════════════════
 //  CVRP PROBLEM INSTANCE  (seed=42, deterministic)
 //  100 customers | 5 vehicles | capacity 120
@@ -426,6 +426,9 @@ function LoginView({ onLogin, onAdminLogin }) {
     if (!cid || !pass) { setErr('Please fill in both fields'); return; }
     setBusy(true); setErr('');
     if (cid.trim().toUpperCase() === 'ADMIN' && pass === ADMIN_PASSWORD) {
+      onAdminLogin(); return;
+    }
+    if (cid.trim().toUpperCase() === 'Dr.Ayman' && pass === drADMIN_PASSWORD) {
       onAdminLogin(); return;
     }
     const { data, error } = await db.from('teams')
@@ -812,7 +815,7 @@ function App() {
   return (
     <div>
       <header className="header">
-        <div className="logo">CVRP<span>·</span>CHAMP</div>
+        <div className="logo">GA<span>·</span>CHAMP</div>
         <nav className="nav">
           {['leaderboard','problem'].map(v => (
             <button key={v} className={`nav-btn ${view===v?'active':''}`} onClick={()=>setView(v)}>
