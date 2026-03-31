@@ -139,10 +139,10 @@
 // ═══════════════════════════════════════════════════════════
 //  ⚙  CONFIGURATION — FILL THESE IN BEFORE DEPLOYING
 // ═══════════════════════════════════════════════════════════
-const SUPABASE_URL      = 'https://zzptxvdnxilvirfdkdnx.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp6cHR4dmRueGlsdmlyZmRrZG54Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ5MDcxNjIsImV4cCI6MjA5MDQ4MzE2Mn0.2JJ_Kp_ttvbNL70h_869uFfSYKJcuOsozZmo1oTBNLU';
+const SUPABASE_URL      = 'YOUR_SUPABASE_URL_HERE';
+const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY_HERE';
 const ADMIN_PASSWORD    = 'ga-admin-2025';   // ← change this!
-const drADMIN_PASSWORD    = 'Dr.Ayman'; 
+
 // ═══════════════════════════════════════════════════════════
 //  CVRP PROBLEM INSTANCE  (seed=42, deterministic)
 //  100 customers | 5 vehicles | capacity 120
@@ -361,7 +361,7 @@ function ProblemView() {
       <div className="grid2">
         <div>
           <div className="card">
-            <div style={{fontFamily:'var(--font-h)',fontSize:'14px',color:'var(--primary)',letterSpacing:'1px',marginBottom:'16px'}}>INSTANCE MAP</div>
+            <div style={{fontFamily:'var(--font-h)',fontSize:'12px',color:'var(--primary)',letterSpacing:'1px',marginBottom:'16px'}}>INSTANCE MAP</div>
             <div style={{display:'flex',justifyContent:'center',background:'var(--bg)',border:'1px solid var(--border)',borderRadius:'8px',padding:'12px'}}>
               <ProblemViz size={270}/>
             </div>
@@ -376,6 +376,7 @@ function ProblemView() {
               <button className="btn btn-secondary" onClick={()=>dl('json')}>⬇ JSON</button>
               <button className="btn btn-secondary" onClick={()=>dl('csv')}>⬇ CSV</button>
             </div>
+            <div style={{marginTop:'10px',fontSize:'11px',color:'var(--muted)'}}>Seed: 42 — same instance every time</div>
           </div>
         </div>
         <div>
@@ -412,7 +413,6 @@ function ProblemView() {
   );
 }
 
-
 // ═══════════════════════════════════════════════════════════
 //  LOGIN VIEW
 // ═══════════════════════════════════════════════════════════
@@ -426,9 +426,6 @@ function LoginView({ onLogin, onAdminLogin }) {
     if (!cid || !pass) { setErr('Please fill in both fields'); return; }
     setBusy(true); setErr('');
     if (cid.trim().toUpperCase() === 'ADMIN' && pass === ADMIN_PASSWORD) {
-      onAdminLogin(); return;
-    }
-    if (cid.trim() === 'Dr.Ayman' && pass === drADMIN_PASSWORD) {
       onAdminLogin(); return;
     }
     const { data, error } = await db.from('teams')
@@ -815,7 +812,7 @@ function App() {
   return (
     <div>
       <header className="header">
-        <div className="logo">GA<span>·</span>CHAMP</div>
+        <div className="logo">CVRP<span>·</span>CHAMP</div>
         <nav className="nav">
           {['leaderboard','problem'].map(v => (
             <button key={v} className={`nav-btn ${view===v?'active':''}`} onClick={()=>setView(v)}>
