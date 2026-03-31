@@ -428,7 +428,7 @@ function LoginView({ onLogin, onAdminLogin }) {
     if (cid.trim().toUpperCase() === 'ADMIN' && pass === ADMIN_PASSWORD) {
       onAdminLogin(); return;
     }
-    if (cid.trim().toUpperCase() === 'Dr.Ayman' && pass === drADMIN_PASSWORD) {
+    if (cid.trim() === 'Dr.Ayman' && pass === drADMIN_PASSWORD) {
       onAdminLogin(); return;
     }
     const { data, error } = await db.from('teams')
